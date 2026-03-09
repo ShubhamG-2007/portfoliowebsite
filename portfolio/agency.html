@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Agency | Live Project</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #ecece2;
+            --text: #1a1a1a;
+            --accent: #ff4747;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            cursor: default;
+        }
+
+        /* Custom Cursor */
+        .cursor-dot {
+            width: 20px;
+            height: 20px;
+            background: var(--accent);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, background 0.3s;
+            mix-blend-mode: difference;
+        }
+
+        /* Navigation */
+        nav {
+            padding: 2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            box-sizing: border-box;
+            z-index: 100;
+        }
+
+        .logo {
+            font-weight: 900;
+            font-size: 2rem;
+            letter-spacing: -1px;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 0 5%;
+        }
+
+        .hero h1 {
+            font-size: clamp(4rem, 10vw, 12rem);
+            font-weight: 900;
+            line-height: 0.9;
+            margin: 0;
+            text-transform: uppercase;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 span {
+            display: block;
+            color: transparent;
+            -webkit-text-stroke: 2px var(--text);
+        }
+
+        /* Image interaction container in Hero */
+        .hero-images {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .float-img {
+            position: absolute;
+            width: 300px;
+            height: 400px;
+            object-fit: cover;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 0.5s, transform 0.5s;
+        }
+
+        /* Marquee */
+        .marquee {
+            padding: 2rem 0;
+            background: var(--text);
+            color: var(--bg);
+            overflow: hidden;
+            white-space: nowrap;
+            display: flex;
+        }
+
+        .marquee-content {
+            font-size: 3rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            animation: scroll 20s linear infinite;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Back to Portfolio */
+        .back-link {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--text);
+            color: var(--bg);
+            text-decoration: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            z-index: 100;
+            transition: all 0.3s;
+        }
+
+        .back-link:hover {
+            background: var(--accent);
+            transform: translateY(-5px);
+        }
+
+    </style>
+</head>
+<body>
+    <div class="cursor-dot" id="cursor"></div>
+
+    <nav>
+        <a href="index.html" class="logo">Aura.</a>
+        <button class="menu-btn hover-target">Menu</button>
+    </nav>
+
+    <section class="hero hover-target">
+        <div class="hero-images">
+            <!-- Images that appear on mouse move -->
+            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=600" class="float-img" style="top: 10%; left: 10%;" alt="Abstract 1">
+            <img src="https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?q=80&w=600" class="float-img" style="top: 40%; right: 10%;" alt="Abstract 2">
+            <img src="https://images.unsplash.com/photo-1604871000636-074fa5117945?q=80&w=600" class="float-img" style="bottom: 10%; left: 30%;" alt="Abstract 3">
+        </div>
+        <h1>
+            Digital
+            <span>Experiences</span>
+        </h1>
+    </section>
+
+    <div class="marquee hover-target">
+        <div class="marquee-content">
+            DESIGN &bull; STRATEGY &bull; DEVELOPMENT &bull; BRANDING &bull; DESIGN &bull; STRATEGY &bull; DEVELOPMENT &bull; BRANDING &bull;
+        </div>
+    </div>
+
+    <a href="index.html" class="back-link hover-target">Back to Portfolio</a>
+
+    <script>
+        // Custom Cursor Logic
+        const cursor = document.getElementById('cursor');
+        const hoverTargets = document.querySelectorAll('.hover-target');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        hoverTargets.forEach(target => {
+            target.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(3)';
+                cursor.style.background = 'transparent';
+                cursor.style.border = '1px solid var(--accent)';
+            });
+            target.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+                cursor.style.background = 'var(--accent)';
+                cursor.style.border = 'none';
+            });
+        });
+
+        // Hero Image Reveal on Mouse Move
+        const hero = document.querySelector('.hero');
+        const floatImgs = document.querySelectorAll('.float-img');
+
+        hero.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            
+            // Show different images based on mouse X position
+            floatImgs.forEach((img, index) => {
+                const thresholdStart = index / floatImgs.length;
+                const thresholdEnd = (index + 1) / floatImgs.length;
+                
+                if (x >= thresholdStart && x < thresholdEnd) {
+                    img.style.opacity = '1';
+                    img.style.transform = 'scale(1)';
+                } else {
+                    img.style.opacity = '0';
+                    img.style.transform = 'scale(0.8)';
+                }
+            });
+        });
+
+        hero.addEventListener('mouseleave', () => {
+            floatImgs.forEach(img => {
+                img.style.opacity = '0';
+                img.style.transform = 'scale(0.8)';
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Dashboard | Live Project</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #0f172a;
+            --surface: #1e293b;
+            --surface-hover: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-1: #3b82f6; /* Blue */
+            --accent-2: #10b981; /* Green */
+            --accent-3: #f59e0b; /* Yellow */
+            --accent-4: #ef4444; /* Red */
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-base);
+            color: var(--text-primary);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 250px;
+            background: var(--surface);
+            border-right: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            flex-direction: column;
+            padding: 1.5rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, var(--accent-1), #8b5cf6);
+            border-radius: 8px;
+        }
+
+        .nav-item {
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 8px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--accent-1);
+        }
+
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .header-title h1 {
+            margin: 0 0 0.5rem 0;
+            font-size: 1.8rem;
+        }
+
+        .header-title p {
+            margin: 0;
+            color: var(--text-secondary);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--surface-hover);
+        }
+
+        /* Dashboard Grid */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .kpi-card {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.05);
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255,255,255,0.1);
+        }
+
+        .kpi-title {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .kpi-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .kpi-trend {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .trend-up { color: var(--accent-2); }
+        .trend-down { color: var(--accent-4); }
+
+        /* Charts Area */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .chart-card {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.05);
+            min-height: 300px;
+            position: relative;
+        }
+        
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .chart-header h3 { margin: 0; }
+
+        /* Fake Bar Chart using Flexbox */
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 200px;
+            padding-top: 20px;
+            border-bottom: 1px solid var(--surface-hover);
+        }
+
+        .bar {
+            width: 30px;
+            background: var(--accent-1);
+            border-radius: 4px 4px 0 0;
+            transition: height 1s ease-out;
+            position: relative;
+        }
+
+        .bar:hover {
+            background: #60a5fa;
+        }
+
+        .bar::after {
+            content: attr(data-label);
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+
+        /* Activity List */
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--surface-hover);
+        }
+
+        .activity-icon {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .activity-details p {
+            margin: 0 0 0.2rem 0;
+            font-size: 0.95rem;
+        }
+
+        .activity-time {
+            margin: 0;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <a href="index.html" class="logo">
+            <div class="logo-icon"></div>
+            DataPulse
+        </a>
+        <nav>
+            <a href="#" class="nav-item active">Dashboard</a>
+            <a href="#" class="nav-item">Analytics</a>
+            <a href="#" class="nav-item">Reports</a>
+            <a href="#" class="nav-item">Settings</a>
+            <a href="index.html" class="nav-item" style="margin-top: auto; color: var(--accent-4);">← Back to Portfolio</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header>
+            <div class="header-title">
+                <h1>Overview</h1>
+                <p>Performance metrics for the last 30 days</p>
+            </div>
+            <div class="user-profile">
+                <span style="color: var(--text-secondary);">Welcome, Admin</span>
+                <div class="avatar" style="background: url('https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&q=80') center/cover;"></div>
+            </div>
+        </header>
+
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-title">Total Revenue</div>
+                <div class="kpi-value" id="kpi-rev">$0</div>
+                <div class="kpi-trend trend-up">↑ 12.5% vs last month</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-title">Active Users</div>
+                <div class="kpi-value" id="kpi-users">0</div>
+                <div class="kpi-trend trend-up">↑ 5.2% vs last month</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-title">Conversion Rate</div>
+                <div class="kpi-value" id="kpi-conv">0%</div>
+                <div class="kpi-trend trend-down">↓ 1.1% vs last month</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-title">Bounce Rate</div>
+                <div class="kpi-value" id="kpi-bounce">0%</div>
+                <div class="kpi-trend trend-up">↑ 0.8% vs last month</div>
+            </div>
+        </div>
+
+        <div class="charts-grid">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>Traffic Overview</h3>
+                    <select style="background: var(--bg-base); color: white; border: 1px solid var(--surface-hover); border-radius: 4px; padding: 4px 8px;">
+                        <option>This Week</option>
+                        <option>This Month</option>
+                    </select>
+                </div>
+                <div class="bar-chart" id="traffic-chart">
+                    <!-- Bars inserted by JS -->
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>Recent Activity</h3>
+                </div>
+                <div class="activity-feed">
+                    <div class="activity-item">
+                        <div class="activity-icon" style="background: var(--accent-1);"></div>
+                        <div class="activity-details">
+                            <p>New user registration</p>
+                            <p class="activity-time">2 mins ago</p>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon" style="background: var(--accent-2);"></div>
+                        <div class="activity-details">
+                            <p>Server backup completed</p>
+                            <p class="activity-time">1 hour ago</p>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon" style="background: var(--accent-3);"></div>
+                        <div class="activity-details">
+                            <p>API rate limit warning</p>
+                            <p class="activity-time">3 hours ago</p>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon" style="background: var(--accent-4);"></div>
+                        <div class="activity-details">
+                            <p>Database connection failed</p>
+                            <p class="activity-time">5 hours ago</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Animate up KPIs on load
+        function animateValue(id, start, end, duration, format) {
+            let obj = document.getElementById(id);
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                // Ease out quad
+                const easeOut = progress * (2 - progress);
+                let current = Math.floor(easeOut * (end - start) + start);
+                
+                if (format === 'currency') obj.innerHTML = '$' + current.toLocaleString();
+                else if (format === 'percent') obj.innerHTML = current + '%';
+                else obj.innerHTML = current.toLocaleString();
+                
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                } else {
+                    // Force exact ending value based on format
+                    if (format === 'currency') obj.innerHTML = '$' + end.toLocaleString();
+                    else if (format === 'percent') obj.innerHTML = (end === 3 ? "3.24" : end) + '%';
+                    else obj.innerHTML = end.toLocaleString();
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Generate Chart
+        const chartData = [
+            { label: 'Mon', value: 30 },
+            { label: 'Tue', value: 45 },
+            { label: 'Wed', value: 65 },
+            { label: 'Thu', value: 50 },
+            { label: 'Fri', value: 85 },
+            { label: 'Sat', value: 95 },
+            { label: 'Sun', value: 60 }
+        ];
+
+        const chartContainer = document.getElementById('traffic-chart');
+        
+        chartData.forEach(data => {
+            let bar = document.createElement('div');
+            bar.className = 'bar';
+            bar.setAttribute('data-label', data.label);
+            bar.style.height = '0%'; // start at 0
+            chartContainer.appendChild(bar);
+            
+            // Trigger animation shortly after insert
+            setTimeout(() => {
+                bar.style.height = data.value + '%';
+            }, 100);
+        });
+
+        // Run KPI animations
+        window.onload = () => {
+            animateValue("kpi-rev", 0, 124500, 2000, 'currency');
+            animateValue("kpi-users", 0, 48392, 2000, 'number');
+            animateValue("kpi-conv", 0, 3, 2000, 'percent'); // hacks to 3.24%
+            animateValue("kpi-bounce", 0, 42, 2000, 'percent');
+        };
+    </script>
+</body>
+</html>

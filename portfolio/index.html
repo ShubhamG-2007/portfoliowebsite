@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shubham Gadakh | Portfolio</title>
+    <meta name="description"
+        content="A premium portfolio showcasing creative development, web design, and digital experiences.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@300;500;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- First Star Animation -->
+    <div id="first-star-anim">
+        <canvas id="first-star-canvas"></canvas>
+    </div>
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader-content" style="opacity: 1; animation: none; top: 5%; bottom: auto;">
+            <h2 class="loader-warning">DON'T TOUCH ANYWHERE</h2>
+            <div class="loading-line-container" style="margin-top: 1rem;">
+                <div class="loading-line"></div>
+            </div>
+            <p class="loader-text">Wait, Portfolio Loading...</p>
+        </div>
+        <div class="ironman-loader-container">
+            <div class="fire-border"></div>
+            <img src="hero.jpg" alt="Hero Loading" class="ironman-loader-img"
+                onerror="this.src='https://placehold.co/400x500/111827/6366f1?text=Loading...'">
+        </div>
+    </div>
+
+    <!-- Background Stars Canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Background Elements -->
+    <div class="glow-bg"></div>
+    <div class="noise-overlay"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">Shubham<span>.</span></a>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Work</a>
+                <a href="#creativity" class="creativity-link">My Creativity</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <button class="menu-toggle" aria-label="Toggle Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <a href="#about" class="mobile-link">About</a>
+        <a href="#skills" class="mobile-link">Skills</a>
+        <a href="#projects" class="mobile-link">Work</a>
+        <a href="#creativity" class="mobile-link creativity-link">My Creativity</a>
+        <a href="#contact" class="mobile-link">Contact</a>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-content fade-in-up">
+                <span class="badge">Available for Work</span>
+                <h1 class="hero-title">Hi, I'm<br><span class="gradient-text">Shubham Gadakh</span></h1>
+                <p class="hero-subtitle">Frontend Developer &amp; UI/UX Enthusiast. I build high-performance, beautiful web applications.</p>
+                <div class="hero-cta">
+                    <a href="#projects" class="btn btn-primary">View the Work</a>
+                    <a href="#contact" class="btn btn-secondary">Get in touch</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about section-padding" id="about">
+            <div class="container auto-grid align-center">
+                <div class="about-text fade-in-up">
+                    <h2 class="section-title">Who I am</h2>
+                    <p>I am a passionate software developer specializing in modern web technologies. With an eye for design and a strong focus on performance, I bring ideas to life in the browser.</p>
+                    <p>My approach combines clean code with stunning aesthetics, ensuring that every project is not just functional, but memorable.</p>
+                    <div class="hero-cta" style="justify-content: flex-start; margin-top: 2rem;">
+                        <a href="#skills" class="btn btn-secondary">Explore My Skills</a>
+                    </div>
+                </div>
+                <div class="about-image fade-in-up delay-1">
+                    <div class="profile-frame">
+                        <div class="neon-border"></div>
+                        <img src="shubham.jpg" alt="Shubham Gadakh" class="profile-photo"
+                            onerror="this.src='https://placehold.co/400x500/111827/6366f1?text=Shubham'">
+                        <div class="scanline"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section class="skills-section section-padding" id="skills">
+            <div class="container">
+                <h2 class="section-title text-center fade-in-up">Skills</h2>
+                <div class="skills-3d-grid fade-in-up delay-1">
+                    <div class="skill-card-container">
+                        <div class="skill-card-inner">
+                            <div class="skill-card-front glass-card"><h3>Frontend</h3></div>
+                            <div class="skill-card-back glass-card"><p>HTML5, CSS3, JavaScript, React.js</p></div>
+                        </div>
+                    </div>
+                    <div class="skill-card-container">
+                        <div class="skill-card-inner">
+                            <div class="skill-card-front glass-card"><h3>Backend</h3></div>
+                            <div class="skill-card-back glass-card"><p>Node.js, Express, Python, SQL</p></div>
+                        </div>
+                    </div>
+                    <div class="skill-card-container">
+                        <div class="skill-card-inner">
+                            <div class="skill-card-front glass-card"><h3>Design</h3></div>
+                            <div class="skill-card-back glass-card"><p>Figma, UI/UX, Responsive Design</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="section-title text-center fade-in-up" style="margin-top: 6rem;">More Skills</h2>
+                <div class="skills-3d-grid fade-in-up delay-2">
+                    <div class="skill-card-container">
+                        <div class="skill-card-inner">
+                            <div class="skill-card-front glass-card"><h3>Tools</h3></div>
+                            <div class="skill-card-back glass-card"><p>Git, Webpack, Vite, Docker</p></div>
+                        </div>
+                    </div>
+                    <div class="skill-card-container">
+                        <div class="skill-card-inner">
+                            <div class="skill-card-front glass-card"><h3>Cloud</h3></div>
+                            <div class="skill-card-back glass-card"><p>AWS, Vercel, Firebase</p></div>
+                        </div>
+                    </div>
+                    <div class="skill-card-container">
+                        <div class="skill-card-inner">
+                            <div class="skill-card-front glass-card"><h3>Soft Skills</h3></div>
+                            <div class="skill-card-back glass-card"><p>Problem Solving, Leadership, Agile</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="projects section-padding" id="projects">
+            <div class="container">
+                <h2 class="section-title text-center fade-in-up">Selected Works</h2>
+                <div class="projects-grid">
+                    <article class="project-card glass-card fade-in-up">
+                        <div class="project-image">
+                            <img src="ecommerce.jpg" alt="E-Commerce Interface"
+                                style="width:100%; height:100%; object-fit: cover; border-radius:12px;"
+                                onerror="this.src='https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+                        </div>
+                        <div class="project-info">
+                            <h3>NextGen E-Commerce</h3>
+                            <p>A fully functional shopping platform. Features dynamic cart, product filtering, and a beautiful UI.</p>
+                            <a href="ecommerce.html" class="project-link" target="_blank">View Live App →</a>
+                        </div>
+                    </article>
+
+                    <article class="project-card glass-card fade-in-up delay-1">
+                        <div class="project-image">
+                            <img src="analytics.jpg" alt="Analytics Dashboard"
+                                style="width:100%; height:100%; object-fit: cover; border-radius:12px;"
+                                onerror="this.src='https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80'">
+                        </div>
+                        <div class="project-info">
+                            <h3>Analytics Dashboard</h3>
+                            <p>Real-time data visualization tool for marketing teams. Built with dark mode and custom charts.</p>
+                            <a href="dashboard.html" class="project-link" target="_blank">View Live App →</a>
+                        </div>
+                    </article>
+
+                    <article class="project-card glass-card fade-in-up delay-2">
+                        <div class="project-image">
+                            <img src="agency.jpg" alt="Creative Agency Site"
+                                style="width:100%; height:100%; object-fit: cover; border-radius:12px;"
+                                onerror="this.src='https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80'">
+                        </div>
+                        <div class="project-info">
+                            <h3>Creative Agency Site</h3>
+                            <p>Award-winning portfolio site with intricate animations and hidden interactive elements.</p>
+                            <a href="agency.html" class="project-link" target="_blank">View Live App →</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- My Creativity Section -->
+        <section class="creativity section-padding" id="creativity" style="display: none;">
+            <div class="container">
+                <h2 class="section-title text-center fade-in-up">My Creativity</h2>
+                <div class="projects-grid">
+                    <article class="project-card glass-card fade-in-up">
+                        <div class="project-image" style="background: #000; position: relative;">
+                            <canvas id="mini-canvas" class="creativity-widget"></canvas>
+                            <button id="clear-canvas" class="widget-btn" title="Clear Canvas">🗑️</button>
+                        </div>
+                        <div class="project-info">
+                            <h3>Mini Sketchpad</h3>
+                            <p>Draw something beautiful right here! A custom HTML5 Canvas implementation.</p>
+                        </div>
+                    </article>
+
+                    <article class="project-card glass-card fade-in-up delay-1">
+                        <div class="project-image" style="background: #050510;">
+                            <div class="drum-pad-container creativity-widget">
+                                <div class="drum-pad" data-key="1">Synth</div>
+                                <div class="drum-pad" data-key="2">Kick</div>
+                                <div class="drum-pad" data-key="3">Snare</div>
+                                <div class="drum-pad" data-key="4">Hat</div>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3>Neon Beat Pad</h3>
+                            <p>Click pads to see visual ripples and synthetic feedback. An experiment in interactive UI.</p>
+                        </div>
+                    </article>
+
+                    <article class="project-card glass-card fade-in-up delay-2">
+                        <div class="project-image" style="background: #000; padding: 1rem;">
+                            <div class="terminal-widget creativity-widget">
+                                <div class="terminal-header">
+                                    <span class="dot red"></span>
+                                    <span class="dot yellow"></span>
+                                    <span class="dot green"></span>
+                                </div>
+                                <div class="terminal-body" id="typewriter-text">
+                                    <span class="cursor">_</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3>Code Poetry</h3>
+                            <p>A CSS/JS terminal emulation exploring the intersection of creative writing and frontend code.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact section-padding" id="contact">
+            <div class="container contact-container glass-card fade-in-up">
+                <div class="contact-text">
+                    <h2 class="section-title">Let's build something amazing together.</h2>
+                    <p>Currently available for freelance opportunities or full-time roles.</p>
+                </div>
+                <div class="contact-actions">
+                    <a href="mailto:hello@example.com" class="btn btn-primary btn-large">Say Hello</a>
+                    <div class="social-links">
+                        <a href="https://github.com/ShubhamG-2007" target="_blank">GitHub</a>
+                        <a href="https://www.linkedin.com/in/shubham-gadakh-50944b399" target="_blank">LinkedIn</a>
+                        <a href="https://x.com/gadakh_shu22017" target="_blank">Twitter</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Portfolio. Crafted with passion.</p>
+        </div>
+    </footer>
+
+    <!-- Hero Corner Peeking -->
+    <div id="iron-man-corner" class="iron-man-corner">
+        <img src="spiderman.jpg" alt="Hero Peeking" id="iron-man-img" style="border-radius: 50%; object-fit: cover;"
+            onerror="this.src='https://placehold.co/120x120/111827/6366f1?text=👾'">
+    </div>
+
+    <!-- Shhh Overlay -->
+    <div id="iron-man-shhh-overlay" class="iron-man-overlay hidden">
+        <div class="shhh-container">
+            <img src="spiderman.jpg" alt="Hero Shhh" class="shhh-img"
+                style="border-radius: 20px; object-fit: cover; box-shadow: 0 0 20px rgba(99, 102, 241, 0.8);"
+                onerror="this.src='https://placehold.co/400x400/111827/6366f1?text=👾'">
+            <h2 class="shhh-text gradient-text">Shhhh... wait for it.</h2>
+        </div>
+    </div>
+
+    <!-- Wait Overlay -->
+    <div id="wait-overlay" class="wait-overlay hidden">
+        <div class="wait-container">
+            <h2 class="wait-text">Hey! Wait for a second.</h2>
+            <img src="wait_spider.jpg" alt="Wait Spider" class="wait-img"
+                onerror="this.src='https://placehold.co/300x300/111827/6366f1?text=⏳'">
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
